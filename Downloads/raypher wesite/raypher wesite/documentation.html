@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Raypher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                        <img src="logo.svg" alt="Raypher Logo" class="logo-img">
+                        <span class="logo-text">Raypher</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#hero">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Documentation Content -->
+    <section class="legal-section">
+        <div class="container">
+            <div class="legal-content">
+                <h1>Raypher Documentation</h1>
+                <p class="legal-date">Complete guide to using Raypher</p>
+
+                <h2>📚 Quick Links</h2>
+                <ul>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#setup">Setup Guide</a></li>
+                    <li><a href="#features-guide">Features Guide</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#api-docs">API Documentation</a></li>
+                    <li><a href="#security-best-practices">Security Best Practices</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+
+                <h2 id="getting-started">🚀 Getting Started</h2>
+
+                <h3>System Requirements</h3>
+                <p><strong>Android:</strong></p>
+                <ul>
+                    <li>Android 10 (API level 29) or higher</li>
+                    <li>Device with ARM TrustZone or Titan M</li>
+                    <li>Fingerprint or face unlock enabled</li>
+                    <li>100MB free storage</li>
+                    <li>Active internet connection for initial setup</li>
+                </ul>
+
+                <p><strong>iOS:</strong></p>
+                <ul>
+                    <li>iOS 14 or higher</li>
+                    <li>iPhone 8 or newer (Secure Enclave required)</li>
+                    <li>Face ID or Touch ID enabled</li>
+                    <li>100MB free storage</li>
+                    <li>Active internet connection for initial setup</li>
+                </ul>
+
+                <h3>Installation</h3>
+                <ol>
+                    <li>Download Raypher from <strong>App Store</strong> or <strong>Google Play</strong></li>
+                    <li>Open the app and tap "Get Started"</li>
+                    <li>Create account with email</li>
+                    <li>Verify email address</li>
+                    <li>Complete setup wizard (5 minutes)</li>
+                </ol>
+
+                <h2 id="setup">⚙️ Setup Guide</h2>
+
+                <h3>Step 1: Grant Permissions</h3>
+                <p>Raypher requires these permissions to function:</p>
+
+                <p><strong>Accessibility Service (Required)</strong></p>
+                <ul>
+                    <li><strong>Purpose:</strong> Intercept UI elements for Red Shield overlay</li>
+                    <li><strong>Scope:</strong> Only observes financial app interactions</li>
+                    <li><strong>Privacy:</strong> Cannot read passwords or personal messages</li>
+                </ul>
+
+                <p><strong>Biometric Permission (Required)</strong></p>
+                <ul>
+                    <li><strong>Purpose:</strong> Authenticate transactions via TEE</li>
+                    <li><strong>Storage:</strong> Biometric data never leaves device TEE</li>
+                </ul>
+
+                <p><strong>Location Permission (Optional but Recommended)</strong></p>
+                <ul>
+                    <li><strong>Purpose:</strong> Contextual awareness (detect unusual locations)</li>
+                    <li><strong>Usage:</strong> Only checked during financial app access</li>
+                    <li><strong>Privacy:</strong> Location stored encrypted, never shared</li>
+                </ul>
+
+                <p><strong>Overlay Permission (Required)</strong></p>
+                <ul>
+                    <li><strong>Purpose:</strong> Display Red Shield and alerts</li>
+                    <li><strong>Scope:</strong> Only appears during security events</li>
+                </ul>
+
+                <h3>Step 2: Silicon Binding</h3>
+                <ol>
+                    <li>Raypher reads your device's TEE identifiers</li>
+                    <li>Creates cryptographic binding to hardware</li>
+                    <li>Generates secure keys stored only in TEE</li>
+                    <li>Status: "Silicon Bound" appears when complete</li>
+                </ol>
+
+                <h3>Step 3: App Discovery</h3>
+                <ol>
+                    <li>Tap "Scan for Apps"</li>
+                    <li>Raypher detects installed financial apps</li>
+                    <li>Select apps to protect (Free: 1, Pro: Unlimited)</li>
+                    <li>Tap "Protect Selected Apps"</li>
+                </ol>
+
+                <h3>Step 4: Configure Safe Locations</h3>
+                <ol>
+                    <li>Go to Settings → Safe Locations</li>
+                    <li>Tap "Add Location"</li>
+                    <li>Label location (e.g., "Home", "Office")</li>
+                    <li>Location is saved with 200m radius</li>
+                    <li>Transactions in safe locations require less verification</li>
+                </ol>
+
+                <h3>Step 5: Test Protection</h3>
+                <ol>
+                    <li>Open a protected crypto wallet app</li>
+                    <li>Start a test transaction (small amount)</li>
+                    <li>Red Shield should appear over Sign button</li>
+                    <li>Provide biometric to proceed</li>
+                    <li>If test passes, protection is active!</li>
+                </ol>
+
+                <h2 id="features-guide">🛡️ Features Guide</h2>
+
+                <h3>Using Red Shield UI</h3>
+                <p><strong>What to Expect:</strong></p>
+                <ul>
+                    <li>Red overlay appears when transaction requires signing</li>
+                    <li>Biometric prompt shows on device</li>
+                    <li>After verification, overlay fades and button becomes clickable</li>
+                    <li>Process adds ~2 seconds to transaction</li>
+                </ul>
+
+                <p><strong>Troubleshooting:</strong></p>
+                <ul>
+                    <li><strong>Shield doesn't appear:</strong> Check Accessibility permission is enabled</li>
+                    <li><strong>Biometric fails:</strong> Re-enroll biometric in device settings</li>
+                    <li><strong>Shield stays forever:</strong> Restart app, contact support if persists</li>
+                </ul>
+
+                <h3>Clipboard Protection</h3>
+                <p><strong>How to Use:</strong></p>
+                <ol>
+                    <li>Copy wallet address normally</li>
+                    <li>Raypher stores hash silently</li>
+                    <li>Paste normally - if matched, paste proceeds</li>
+                    <li>If malware changed address, paste is blocked</li>
+                    <li>Alert appears: "Clipboard tampered - recopy address"</li>
+                </ol>
+
+                <p><strong>Best Practice:</strong></p>
+                <ul>
+                    <li>Always copy addresses from trusted sources</li>
+                    <li>Verify first few and last few characters visually</li>
+                    <li>If alert appears, assume device is compromised</li>
+                </ul>
+
+                <h3>Remote Nuclear Option</h3>
+                <p><strong>When to Use:</strong></p>
+                <ul>
+                    <li>Phone is stolen</li>
+                    <li>Device is lost and unlikely to be recovered</li>
+                    <li>You suspect unauthorized physical access</li>
+                </ul>
+
+                <p><strong>How to Activate:</strong></p>
+                <ol>
+                    <li>Go to <strong>app.raypherlabs.tech</strong> from any device</li>
+                    <li>Log in with your credentials</li>
+                    <li>Click "Device Management"</li>
+                    <li>Select compromised device</li>
+                    <li>Click "Trigger Nuclear Option"</li>
+                    <li>Confirm with password + 2FA</li>
+                    <li>Keys are scrambled within 60 seconds</li>
+                </ol>
+
+                <p><strong>⚠️ Warning:</strong> This action is IRREVERSIBLE. Your financial app data becomes permanently unreadable.</p>
+
+                <h3>Contextual Awareness</h3>
+                <p><strong>How It Works:</strong></p>
+                <ul>
+                    <li>Learns your normal patterns over 7-14 days</li>
+                    <li>Monitors: location, time, transaction amounts</li>
+                    <li>Flags deviations: "This transaction is unusual"</li>
+                    <li>Requires extra verification for unusual activities</li>
+                </ul>
+
+                <p><strong>Managing Sensitivity:</strong></p>
+                <ul>
+                    <li>Settings → Contextual Awareness → Sensitivity</li>
+                    <li><strong>Low:</strong> Only extreme deviations flagged</li>
+                    <li><strong>Medium:</strong> Balanced (recommended)</li>
+                    <li><strong>High:</strong> Any deviation requires extra verification</li>
+                </ul>
+
+                <h2 id="troubleshooting">🔧 Troubleshooting</h2>
+
+                <h3>Common Issues</h3>
+
+                <p><strong>Issue: Red Shield doesn't appear</strong></p>
+                <ul>
+                    <li><strong>Solution 1:</strong> Go to Settings → Apps → Raypher → Permissions → Accessibility → Enable</li>
+                    <li><strong>Solution 2:</strong> Restart Raypher app</li>
+                    <li><strong>Solution 3:</strong> Reinstall app (settings are cloud-backed)</li>
+                </ul>
+
+                <p><strong>Issue: Biometric keeps failing</strong></p>
+                <ul>
+                    <li><strong>Solution 1:</strong> Clean fingerprint sensor or camera</li>
+                    <li><strong>Solution 2:</strong> Re-enroll biometric in device Settings</li>
+                    <li><strong>Solution 3:</strong> Use PIN fallback in Raypher settings</li>
+                </ul>
+
+                <p><strong>Issue: App not detected in scan</strong></p>
+                <ul>
+                    <li><strong>Solution 1:</strong> Manually add app: Settings → Protected Apps → Add Manually</li>
+                    <li><strong>Solution 2:</strong> Ensure app is installed from official store</li>
+                    <li><strong>Solution 3:</strong> Update to latest Raypher version</li>
+                </ul>
+
+                <p><strong>Issue: "Device not compatible" error</strong></p>
+                <ul>
+                    <li><strong>Cause:</strong> Device lacks hardware TEE</li>
+                    <li><strong>Solution:</strong> Unfortunately, Raypher requires TEE. Check device compatibility list</li>
+                </ul>
+
+                <p><strong>Issue: High battery drain</strong></p>
+                <ul>
+                    <li><strong>Solution 1:</strong> Settings → Battery Optimization → Disable for Raypher</li>
+                    <li><strong>Solution 2:</strong> Reduce Contextual Awareness sensitivity</li>
+                    <li><strong>Expected:</strong> 2-5% daily battery usage</li>
+                </ul>
+
+                <h3>Error Codes</h3>
+                <ul>
+                    <li><strong>E001:</strong> Silicon binding failed → Restart device and retry</li>
+                    <li><strong>E002:</strong> TEE not responding → Contact support</li>
+                    <li><strong>E003:</strong> Biometric enrollment failed → Re-enroll in device settings</li>
+                    <li><strong>E004:</strong> Network error → Check internet connection</li>
+                    <li><strong>E005:</strong> Server maintenance → Try again in 10 minutes</li>
+                </ul>
+
+                <h2 id="api-docs">🔌 API Documentation (Enterprise)</h2>
+
+                <h3>Authentication</h3>
+                <p>All API requests require Bearer token authentication:</p>
+                <pre style="background: var(--bg-dark); padding: 1rem; border-radius: 8px; overflow-x: auto;">
+curl -X GET https://api.raypherlabs.tech/v1/devices \
+  -H "Authorization: Bearer YOUR_API_KEY"
+                </pre>
+
+                <h3>Base URL</h3>
+                <p><code>https://api.raypherlabs.tech/v1</code></p>
+
+                <h3>Endpoints</h3>
+
+                <p><strong>GET /devices</strong> - List all authorized devices</p>
+                <p><strong>POST /devices/authorize</strong> - Authorize new device</p>
+                <p><strong>DELETE /devices/{id}</strong> - Revoke device authorization</p>
+                <p><strong>POST /nuclear</strong> - Trigger Remote Nuclear Option</p>
+                <p><strong>GET /threats</strong> - Retrieve threat intelligence log</p>
+                <p><strong>POST /webhooks</strong> - Register webhook for security events</p>
+
+                <p><strong>Full API documentation:</strong> <a href="mailto:api@raypherlabs.tech">Request access from api@raypherlabs.tech</a></p>
+
+                <h2 id="security-best-practices">🔒 Security Best Practices</h2>
+
+                <h3>General Guidelines</h3>
+                <ul>
+                    <li>Keep device OS updated</li>
+                    <li>Use strong device lock screen password (not pattern)</li>
+                    <li>Enable auto-lock after 30 seconds</li>
+                    <li>Review Raypher's threat log weekly</li>
+                    <li>Don't install apps from unknown sources</li>
+                    <li>Use Raypher's Remote Nuclear Option if device lost</li>
+                </ul>
+
+                <h3>Crypto-Specific Tips</h3>
+                <ul>
+                    <li>Never approve transactions you didn't initiate</li>
+                    <li>Always verify recipient address manually</li>
+                    <li>Use hardware wallet for large holdings (Raypher protects hot wallets)</li>
+                    <li>Don't click links in Discord/Telegram DMs</li>
+                    <li>Bookmark official dApp URLs</li>
+                </ul>
+
+                <h3>Banking-Specific Tips</h3>
+                <ul>
+                    <li>Set up safe locations for regular transaction spots</li>
+                    <li>Enable maximum contextual awareness sensitivity</li>
+                    <li>Review transaction history daily</li>
+                    <li>Report unusual patterns immediately</li>
+                </ul>
+
+                <h2 id="support">💬 Support</h2>
+
+                <h3>Contact Methods</h3>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:support@raypherlabs.tech">support@raypherlabs.tech</a></li>
+                    <li><strong>Emergency:</strong> <a href="mailto:kidigaray66@gmail.com">kidigaray66@gmail.com</a></li>
+                    <li><strong>Response Time:</strong> 
+                        <ul>
+                            <li>Free: 48 hours</li>
+                            <li>Pro: 24 hours</li>
+                            <li>Enterprise: 4 hours (24/7)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Community Resources</h3>
+                <ul>
+                    <li><strong>Discord:</strong> Coming March 2026</li>
+                    <li><strong>Twitter:</strong> @RaypherLabs</li>
+                    <li><strong>Blog:</strong> blog.raypherlabs.tech (coming soon)</li>
+                    <li><strong>GitHub:</strong> github.com/raypherlabs (open source components)</li>
+                </ul>
+
+                <h3>Reporting Security Issues</h3>
+                <p>Found a vulnerability? Please report responsibly:</p>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:security@raypherlabs.tech">security@raypherlabs.tech</a></li>
+                    <li><strong>PGP Key:</strong> Available on website</li>
+                    <li><strong>Bug Bounty:</strong> Up to $10,000 for critical findings</li>
+                </ul>
+
+                <h2>📖 Additional Resources</h2>
+                <ul>
+                    <li><a href="features.html">Complete Features List</a></li>
+                    <li><a href="how-it-works.html">How Raypher Works (Technical Deep Dive)</a></li>
+                    <li><a href="pricing.html">Pricing & Plans</a></li>
+                    <li><a href="security.html">Security Architecture</a></li>
+                    <li><a href="compliance.html">Compliance & Certifications</a></li>
+                    <li><a href="index.html#faq">Frequently Asked Questions</a></li>
+                </ul>
+
+                <div class="legal-footer">
+                    <p><strong>Need help? We're here for you.</strong></p>
+                    <p><a href="mailto:support@raypherlabs.tech" class="back-link">Contact Support</a></p>
+                    <br>
+                    <p><a href="index.html" class="back-link">← Back to Home</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

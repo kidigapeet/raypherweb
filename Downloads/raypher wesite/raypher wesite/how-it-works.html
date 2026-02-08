@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Raypher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                        <img src="logo.svg" alt="Raypher Logo" class="logo-img">
+                        <span class="logo-text">Raypher</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#hero">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- How It Works Content -->
+    <section class="legal-section">
+        <div class="container">
+            <div class="legal-content">
+                <h1>How Raypher Works</h1>
+                <p class="legal-date">Understanding Silicon-Level Security</p>
+
+                <h2>⚡ Quick Overview</h2>
+                <p>Raypher operates at the hardware level, below your device's operating system. This unique position allows us to intercept and block threats that software-only security apps cannot see. Think of it as a bodyguard that sits between your apps and the physical chip that runs them.</p>
+
+                <h2>🔧 The Setup Process</h2>
+
+                <h3>Step 1: Installation (2 minutes)</h3>
+                <ul>
+                    <li>Download Raypher from App Store or Google Play</li>
+                    <li>Create account with email address</li>
+                    <li>Grant required permissions (we explain each one)</li>
+                    <li>Complete biometric enrollment</li>
+                </ul>
+
+                <h3>Step 2: Silicon Binding (Automatic)</h3>
+                <p>Raypher reads your device's unique hardware identifiers from the TEE (Trusted Execution Environment):</p>
+                <ul>
+                    <li><strong>Hardware Fingerprint:</strong> Creates a cryptographic profile tied to your specific device</li>
+                    <li><strong>TEE Verification:</strong> Confirms your device has genuine security hardware</li>
+                    <li><strong>Key Generation:</strong> Creates encryption keys stored only in TEE (never in software)</li>
+                    <li><strong>Authorization:</strong> Binds your account to this specific device</li>
+                </ul>
+
+                <h3>Step 3: App Discovery (1 minute)</h3>
+                <p>Raypher scans for apps that need protection:</p>
+                <ul>
+                    <li>Crypto wallets (MetaMask, Phantom, Trust Wallet, etc.)</li>
+                    <li>Banking apps (Chase, Wells Fargo, M-Pesa, etc.)</li>
+                    <li>Payment apps (Venmo, Cash App, PayPal, etc.)</li>
+                    <li>Exchanges (Coinbase, Binance, Kraken, etc.)</li>
+                </ul>
+
+                <h3>Step 4: Security Configuration (2 minutes)</h3>
+                <ul>
+                    <li>Set your safe locations (home, office)</li>
+                    <li>Choose notification preferences</li>
+                    <li>Configure app-specific rules</li>
+                    <li>Test biometric verification</li>
+                </ul>
+
+                <h2>🛡️ Daily Protection Workflow</h2>
+
+                <h3>Crypto Transaction Protection</h3>
+                <ol>
+                    <li><strong>You initiate a transaction</strong> in MetaMask/Phantom</li>
+                    <li><strong>Wallet displays "Sign" button</strong></li>
+                    <li><strong>Raypher intercepts at OS level</strong> before the button appears</li>
+                    <li><strong>Red Shield overlay appears</strong> covering the Sign button</li>
+                    <li><strong>TEE requests biometric</strong> (fingerprint or face)</li>
+                    <li><strong>You provide biometric</strong></li>
+                    <li><strong>TEE verifies it's really you</strong></li>
+                    <li><strong>Overlay lifts, button becomes clickable</strong></li>
+                    <li><strong>Transaction proceeds normally</strong></li>
+                </ol>
+
+                <h3>Clipboard Protection Workflow</h3>
+                <ol>
+                    <li><strong>You copy a wallet address</strong> (e.g., 0x1234...)</li>
+                    <li><strong>Raypher saves hash in TEE</strong></li>
+                    <li><strong>Malware attempts to swap address</strong> in clipboard</li>
+                    <li><strong>You try to paste</strong></li>
+                    <li><strong>Raypher compares hash</strong> - detects mismatch</li>
+                    <li><strong>Paste function is locked</strong></li>
+                    <li><strong>Alert notification appears</strong></li>
+                    <li><strong>You're protected from sending to wrong address</strong></li>
+                </ol>
+
+                <h3>Banking App Protection Workflow</h3>
+                <ol>
+                    <li><strong>Phone is unlocked</strong></li>
+                    <li><strong>You tap banking app icon</strong></li>
+                    <li><strong>Raypher detects financial app launch</strong></li>
+                    <li><strong>Silicon-Check triggered</strong> even though phone is unlocked</li>
+                    <li><strong>Biometric prompt appears</strong></li>
+                    <li><strong>Contextual engine checks</strong>: location, time, behavior patterns</li>
+                    <li><strong>If unusual, requires liveness detection</strong> (face movement)</li>
+                    <li><strong>App opens only after verification</strong></li>
+                </ol>
+
+                <h2>🧠 The Technology Behind It</h2>
+
+                <h3>Trusted Execution Environment (TEE)</h3>
+                <p>A hardware-isolated secure area of your device's processor:</p>
+                <ul>
+                    <li><strong>Physical Isolation:</strong> Cannot be accessed by regular operating system</li>
+                    <li><strong>Tamper-Resistant:</strong> Trying to break in destroys the keys</li>
+                    <li><strong>Secure Boot:</strong> Verifies integrity on every startup</li>
+                    <li><strong>Encrypted Memory:</strong> Data stored in TEE is hardware-encrypted</li>
+                </ul>
+
+                <h3>OS-Level Interception</h3>
+                <p>How Raypher sees what apps are doing:</p>
+                <ul>
+                    <li><strong>Accessibility Service:</strong> Grants access to UI rendering pipeline</li>
+                    <li><strong>Window Overlay Permission:</strong> Allows Red Shield to appear above apps</li>
+                    <li><strong>System Alert Window:</strong> Enables biometric prompts</li>
+                    <li><strong>TEE API:</strong> Direct hardware communication channel</li>
+                </ul>
+
+                <h3>Contextual Awareness Engine</h3>
+                <p>Machine learning that understands your behavior:</p>
+                <ul>
+                    <li><strong>Location Patterns:</strong> Learns where you normally transact</li>
+                    <li><strong>Time Patterns:</strong> Knows when you're active</li>
+                    <li><strong>Amount Patterns:</strong> Understands your typical transaction sizes</li>
+                    <li><strong>Device Patterns:</strong> Recognizes how you hold/use your phone</li>
+                </ul>
+
+                <h3>Threat Intelligence Network</h3>
+                <p>How protection improves network-wide:</p>
+                <ol>
+                    <li><strong>User A encounters new malware</strong></li>
+                    <li><strong>Raypher detects and blocks it</strong></li>
+                    <li><strong>Threat signature extracted</strong> (anonymized)</li>
+                    <li><strong>Uploaded to threat intelligence cloud</strong></li>
+                    <li><strong>All other users receive update</strong> within seconds</li>
+                    <li><strong>Network is now vaccinated</strong> against that threat</li>
+                </ol>
+
+                <h2>🔐 Why Software-Only Security Fails</h2>
+
+                <h3>The Attack Surface Problem</h3>
+                <p>Traditional security apps operate at the same level as the apps they're protecting:</p>
+                <ul>
+                    <li><strong>Malware can see the security app</strong></li>
+                    <li><strong>Malware can disable the security app</strong></li>
+                    <li><strong>Malware can impersonate the security app</strong></li>
+                    <li><strong>Rootkits operate below security apps</strong></li>
+                </ul>
+
+                <h3>The Raypher Advantage</h3>
+                <ul>
+                    <li><strong>Hardware Layer:</strong> Malware cannot reach TEE</li>
+                    <li><strong>OS Integration:</strong> Sees app actions before they complete</li>
+                    <li><strong>Physical Binding:</strong> Cannot be cloned or transferred</li>
+                    <li><strong>Biometric Gate:</strong> Requires actual human presence</li>
+                </ul>
+
+                <h2>🎯 Real-World Attack Scenarios</h2>
+
+                <h3>Scenario 1: Phishing Link Attack</h3>
+                <p><strong>Without Raypher:</strong></p>
+                <ol>
+                    <li>You click malicious link in email/Discord</li>
+                    <li>Fake wallet interface opens</li>
+                    <li>You approve transaction thinking it's legitimate</li>
+                    <li>Funds are drained immediately</li>
+                </ol>
+
+                <p><strong>With Raypher:</strong></p>
+                <ol>
+                    <li>You click malicious link</li>
+                    <li>Fake wallet tries to request signature</li>
+                    <li>Red Shield appears requiring biometric</li>
+                    <li>Contextual engine flags unusual request pattern</li>
+                    <li>Enhanced verification required</li>
+                    <li>You realize something is wrong and cancel</li>
+                </ol>
+
+                <h3>Scenario 2: Phone Theft</h3>
+                <p><strong>Without Raypher:</strong></p>
+                <ol>
+                    <li>Thief snatches unlocked phone</li>
+                    <li>Opens M-Pesa/banking app (no additional lock)</li>
+                    <li>Transfers maximum amount immediately</li>
+                    <li>Victim discovers loss hours later</li>
+                </ol>
+
+                <p><strong>With Raypher:</strong></p>
+                <ol>
+                    <li>Thief snatches unlocked phone</li>
+                    <li>Tries to open banking app</li>
+                    <li>Silicon-Check triggered (app-specific deadbolt)</li>
+                    <li>Biometric required (thief can't provide)</li>
+                    <li>Contextual engine detects wrong location/unusual time</li>
+                    <li>Liveness detection required (face movement)</li>
+                    <li>App remains locked</li>
+                    <li>Victim triggers Remote Nuclear Option remotely</li>
+                </ol>
+
+                <h3>Scenario 3: Clipboard Malware</h3>
+                <p><strong>Without Raypher:</strong></p>
+                <ol>
+                    <li>You copy recipient's wallet address</li>
+                    <li>Malware swaps it with attacker's address</li>
+                    <li>You paste (seeing attacker's address)</li>
+                    <li>You send funds to attacker</li>
+                    <li>Transaction is irreversible</li>
+                </ol>
+
+                <p><strong>With Raypher:</strong></p>
+                <ol>
+                    <li>You copy recipient's address</li>
+                    <li>Raypher stores hash in TEE</li>
+                    <li>Malware tries to swap address</li>
+                    <li>You attempt to paste</li>
+                    <li>Raypher detects hash mismatch</li>
+                    <li>Paste function locked</li>
+                    <li>Alert: "Address poisoning detected"</li>
+                    <li>You recopy correct address</li>
+                </ol>
+
+                <h2>📱 Device Compatibility</h2>
+
+                <h3>Android Requirements</h3>
+                <ul>
+                    <li>Android 10 or higher</li>
+                    <li>Device with ARM TrustZone or Titan M chip</li>
+                    <li>Biometric sensor (fingerprint or face unlock)</li>
+                    <li>Google Play Services installed</li>
+                </ul>
+
+                <h3>iOS Requirements</h3>
+                <ul>
+                    <li>iOS 14 or higher</li>
+                    <li>iPhone 8 or newer (Secure Enclave required)</li>
+                    <li>Face ID or Touch ID enabled</li>
+                    <li>100MB storage space</li>
+                </ul>
+
+                <h2>❓ Common Questions</h2>
+
+                <h3>Does Raypher see my private keys?</h3>
+                <p><strong>No.</strong> Raypher intercepts the transaction approval process, not the keys themselves. Your keys stay in your wallet app's secure storage.</p>
+
+                <h3>Can I use Raypher on multiple devices?</h3>
+                <p><strong>Yes.</strong> Pro plan supports up to 3 devices. Each device gets its own silicon binding.</p>
+
+                <h3>What if I lose my phone?</h3>
+                <p>Log into Raypher's web portal from any browser and trigger the Remote Nuclear Option. Your financial app data becomes permanently unreadable.</p>
+
+                <h3>Does it work offline?</h3>
+                <p><strong>Yes.</strong> Local protection (Red Shield, Clipboard Sanitation) works offline. Threat intelligence updates require internet.</p>
+
+                <div class="legal-footer">
+                    <p><strong>Ready to experience unbreakable security?</strong></p>
+                    <p><a href="index.html#contact" class="back-link">Join the Waitlist</a></p>
+                    <p><a href="index.html" class="back-link">← Back to Home</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
